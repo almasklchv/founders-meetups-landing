@@ -1,30 +1,24 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import { Geist, Geist_Mono } from "next/font/google"
+import "./globals.css"
+import { cookies } from "next/headers"
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n"
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
-export const metadata: Metadata = {
-  title: 'Founders Meetups',
-  description: 'A global, non-profit community where founders share honest lessons through open meetups led by local organizers.',
-  icons: {
-    icon: '/logo-fm.png',
-    apple: '/logo-fm.png',
-  },
-}
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const cookieStore = await cookies()
+  const cookieLocale = cookieStore.get("fm_locale")?.value
+  const locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE
+
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang={locale}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
-        <Analytics />
       </body>
     </html>
   )

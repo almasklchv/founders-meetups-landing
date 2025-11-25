@@ -1,8 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function MissionSection() {
+  const dictionary = useDictionary()
+
   return (
     <section id="mission" className="py-24 sm:py-32">
       <div className="container mx-auto px-4">
@@ -13,10 +16,12 @@ export function MissionSection() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Our Mission</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            {dictionary.mission.eyebrow}
+          </h2>
           <p className="mt-6 text-3xl font-medium leading-tight tracking-tight sm:text-4xl md:text-5xl">
-            To make founder-to-founder learning accessible worldwide through{" "}
-            <span className="text-primary">open, honest, community-driven meetups</span> run by local organizers.
+            {dictionary.mission.title}{" "}
+            <span className="text-primary">{dictionary.mission.highlight}</span> {dictionary.mission.suffix}
           </p>
         </motion.div>
       </div>

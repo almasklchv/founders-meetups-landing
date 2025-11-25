@@ -1,7 +1,7 @@
 "use client"
 
-import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
 import { JoinCommunityLinks } from "@/components/join/join-community-links"
 import { useEffect } from "react"
 
@@ -20,3 +20,4 @@ export default function JoinPage() {
     </div>
   )
 }
+

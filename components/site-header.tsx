@@ -5,9 +5,13 @@ import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
 export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const dictionary = useDictionary()
+  const locale = useLocale()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,29 +37,33 @@ export function SiteHeader() {
           isScrolled ? "bg-background/80 border border-border shadow-sm" : "bg-transparent border-transparent",
         )}
       >
-        <Link href="/" className="flex items-center gap-3">
+        <Link href={`/${locale}`} className="flex items-center gap-3">
           <img src="/logo.png" alt="FM Logo" className="h-8 w-8" />
           <img src="/logo-text.png" alt="Founders Meetups" className="h-6 w-auto" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <Link href="#mission" className="hover:text-foreground transition-colors">
-            Mission
+          <Link href={`/${locale}#mission`} className="hover:text-foreground transition-colors">
+            {dictionary.header.nav.mission}
           </Link>
-          <Link href="#how-it-works" className="hover:text-foreground transition-colors">
-            How it Works
+          <Link href={`/${locale}#how-it-works`} className="hover:text-foreground transition-colors">
+            {dictionary.header.nav.how}
           </Link>
-          <Link href="#events" className="hover:text-foreground transition-colors">
-            Events
+          <Link href={`/${locale}#events`} className="hover:text-foreground transition-colors">
+            {dictionary.header.nav.events}
           </Link>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <Link href="#organize" className="hidden sm:block text-sm font-medium hover:text-primary transition-colors">
-            Organize
+        <div className="flex items-center gap-3 sm:gap-4">
+          <LanguageSwitcher />
+          <Link
+            href={`/${locale}#organize`}
+            className="hidden sm:block text-sm font-medium hover:text-primary transition-colors"
+          >
+            {dictionary.header.actions.organize}
           </Link>
           <Button size="sm" className="rounded-full px-6" asChild>
-            <Link href="/join">Join</Link>
+            <Link href={`/${locale}/join`}>{dictionary.header.actions.join}</Link>
           </Button>
         </div>
       </div>

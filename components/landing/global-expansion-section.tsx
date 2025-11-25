@@ -2,10 +2,13 @@
 
 import { motion } from "framer-motion"
 import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
 
 export function GlobalExpansionSection() {
+  const dictionary = useDictionary()
+
   return (
     <section className="py-24 sm:py-32 bg-muted/30 overflow-hidden">
       <div className="container mx-auto px-4">
@@ -17,12 +20,11 @@ export function GlobalExpansionSection() {
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Starting in Almaty — <br />
-              Growing Worldwide
+              {dictionary.global.titleLine1} <br />
+              {dictionary.global.titleLine2}
             </h2>
             <p className="mt-6 text-lg text-muted-foreground">
-              We launch our first chapter in Almaty and open applications for organizers across the world. Each city
-              brings its own founders, culture, and energy.
+              {dictionary.global.description}
             </p>
           </motion.div>
 
@@ -91,7 +93,7 @@ export function GlobalExpansionSection() {
                     className="text-xs font-medium fill-foreground"
                     style={{ pointerEvents: "none" }}
                   >
-                    Almaty (HQ)
+                    {dictionary.global.markerLabel}
                   </text>
                 </g>
               </Marker>

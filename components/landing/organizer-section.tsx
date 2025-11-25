@@ -4,15 +4,12 @@ import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { CheckCircle2 } from "lucide-react"
 import Link from "next/link"
-
-const responsibilities = [
-  "Host 3+ events per year",
-  "Follow the no-pitch policy",
-  "Submit event recaps",
-  "Maintain high-quality standards",
-]
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function OrganizerSection() {
+  const dictionary = useDictionary()
+  const responsibilities = dictionary.organizer.responsibilities
+
   return (
     <section id="organize" className="py-24 sm:py-32 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4">
@@ -23,15 +20,12 @@ export function OrganizerSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Become an Organizer</h2>
-            <p className="mt-6 text-lg text-primary-foreground/80 leading-relaxed">
-              Bring Founders Meetups to your city. Apply to host events, follow the global playbook, and help founders
-              connect through honest conversations.
-            </p>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">{dictionary.organizer.title}</h2>
+            <p className="mt-6 text-lg text-primary-foreground/80 leading-relaxed">{dictionary.organizer.description}</p>
             <div className="mt-8">
               <Button size="lg" variant="secondary" className="h-12 rounded-full px-8" asChild>
                 <Link href="https://form.typeform.com/to/qLnabE8C" target="_blank" rel="noopener noreferrer">
-                  Apply to Organize
+                  {dictionary.organizer.cta}
                 </Link>
               </Button>
             </div>
@@ -44,7 +38,7 @@ export function OrganizerSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="rounded-3xl bg-primary-foreground/5 p-8 backdrop-blur-sm border border-primary-foreground/10"
           >
-            <h3 className="text-xl font-semibold mb-6">Organizer Responsibilities</h3>
+            <h3 className="text-xl font-semibold mb-6">{dictionary.organizer.responsibilitiesTitle}</h3>
             <ul className="space-y-4">
               {responsibilities.map((item, index) => (
                 <li key={index} className="flex items-start gap-3">

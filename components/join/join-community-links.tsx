@@ -4,34 +4,28 @@ import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { MapPin, Globe, Clock, ArrowRight, Sparkles } from "lucide-react"
 import Link from "next/link"
+import { useDictionary } from "@/components/providers/locale-provider"
 
-const cities = [
+const cityConfigs = [
   {
-    name: "Global Community",
-    description: "Connect with founders worldwide",
+    key: "global",
     icon: Globe,
-    href: "https://discord.gg/jp5YFFdtzg", // Updated Discord invite link
-    available: true,
-    badge: "Open Now",
+    href: "https://discord.gg/jp5YFFdtzg",
   },
   {
-    name: "Almaty",
-    description: "Join our founding chapter",
+    key: "almaty",
     icon: MapPin,
-    href: "https://t.me/founders_meetups_ala_chat", // Updated Almaty link to Telegram
-    available: true,
-    badge: "Active",
+    href: "https://t.me/founders_meetups_ala_chat",
   },
   {
-    name: "More Cities",
-    description: "New chapters launching soon",
+    key: "more",
     icon: Clock,
-    available: false,
-    badge: "Coming Soon",
   },
-]
+] as const
 
 export function JoinCommunityLinks() {
+  const dictionary = useDictionary()
+
   return (
     <section className="relative flex min-h-[90vh] flex-col items-center justify-center px-4 py-20">
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -44,7 +38,7 @@ export function JoinCommunityLinks() {
           className="mb-6 inline-flex items-center rounded-full border bg-background/50 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-sm"
         >
           <Sparkles className="mr-2 h-4 w-4" />
-          Join the Movement
+          {dictionary.join.badge}
         </motion.div>
 
         <motion.h1
@@ -53,7 +47,7 @@ export function JoinCommunityLinks() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-4"
         >
-          Choose Your Community
+          {dictionary.join.title}
         </motion.h1>
 
         <motion.p
@@ -62,34 +56,39 @@ export function JoinCommunityLinks() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto"
         >
-          Connect with founders in your city or join our global community to share honest lessons and build together.
+          {dictionary.join.description}
         </motion.p>
 
         <div className="grid gap-4 mb-12">
-          {cities.map((city, index) => (
+          {cityConfigs.map((city, index) => {
+            const copy = dictionary.join.cards[city.key]
+            const Icon = city.icon
+            const isClickable = copy.available && Boolean(city.href)
+
+            return (
             <motion.div
-              key={city.name}
+              key={city.key}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
             >
-              {city.available ? (
+              {isClickable ? (
                 <Link
-                  href={city.href}
+                  href={city.href!}
                   className="group relative block rounded-2xl border bg-card p-6 transition-all hover:shadow-lg hover:border-primary/50 hover:-translate-y-1"
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                      <city.icon className="h-6 w-6" />
+                      <Icon className="h-6 w-6" />
                     </div>
                     <div className="flex-1 text-left">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-xl font-semibold">{city.name}</h3>
+                        <h3 className="text-xl font-semibold">{copy.name}</h3>
                         <span className="inline-flex items-center rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-medium text-green-600 dark:text-green-400">
-                          {city.badge}
+                          {copy.badge}
                         </span>
                       </div>
-                      <p className="text-sm text-muted-foreground">{city.description}</p>
+                      <p className="text-sm text-muted-foreground">{copy.description}</p>
                     </div>
                     <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -98,22 +97,23 @@ export function JoinCommunityLinks() {
                 <div className="relative block rounded-2xl border bg-card/50 p-6 opacity-60">
                   <div className="flex items-center gap-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                      <city.icon className="h-6 w-6" />
+                      <Icon className="h-6 w-6" />
                     </div>
                     <div className="flex-1 text-left">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-xl font-semibold">{city.name}</h3>
+                        <h3 className="text-xl font-semibold">{copy.name}</h3>
                         <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                          {city.badge}
+                          {copy.badge}
                         </span>
                       </div>
-                      <p className="text-sm text-muted-foreground">{city.description}</p>
+                      <p className="text-sm text-muted-foreground">{copy.description}</p>
                     </div>
                   </div>
                 </div>
               )}
             </motion.div>
-          ))}
+            )
+          })}
         </div>
 
         <motion.div
@@ -122,16 +122,13 @@ export function JoinCommunityLinks() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="rounded-2xl border bg-muted/30 p-8"
         >
-          <h3 className="text-2xl font-bold mb-3">Bring Founders Meetups to Your City</h3>
-          <p className="text-muted-foreground mb-6">
-            Want to host meetups in your area? Apply to become a local organizer and help founders connect through
-            honest conversations.
-          </p>
+          <h3 className="text-2xl font-bold mb-3">{dictionary.join.ctaTitle}</h3>
+          <p className="text-muted-foreground mb-6">{dictionary.join.ctaDescription}</p>
           <Link
             href="https://form.typeform.com/to/qLnabE8C"
           >
             <Button size="lg" className="h-12 rounded-full px-8 text-base">
-              Apply to Organize
+              {dictionary.join.ctaButton}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>

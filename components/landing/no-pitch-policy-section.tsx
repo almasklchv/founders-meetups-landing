@@ -1,18 +1,18 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Check, X } from 'lucide-react'
+import { Check, X } from "lucide-react"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function NoPitchPolicySection() {
+  const dictionary = useDictionary()
+
   return (
     <section className="py-24 sm:py-32">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Our No-Pitch Policy</h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Founders Meetups is a pitch-free zone. No selling, no recruiting, no investment promotion from the stage.
-            Only stories, lessons, and real founder insights.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{dictionary.noPitch.title}</h2>
+          <p className="mt-4 text-lg text-muted-foreground">{dictionary.noPitch.description}</p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
@@ -27,10 +27,10 @@ export function NoPitchPolicySection() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-900/30">
                 <X className="h-5 w-5" />
               </div>
-              <h3 className="text-xl font-semibold">Not Allowed</h3>
+              <h3 className="text-xl font-semibold">{dictionary.noPitch.disallowedTitle}</h3>
             </div>
             <ul className="space-y-3">
-              {["Pitching products", "Recruiting", "Selling services", "Fundraising asks"].map((item, i) => (
+              {dictionary.noPitch.disallowedItems.map((item, i) => (
                 <li key={i} className="flex items-center gap-3 text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
                   {item}
@@ -50,10 +50,10 @@ export function NoPitchPolicySection() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30">
                 <Check className="h-5 w-5" />
               </div>
-              <h3 className="text-xl font-semibold">Allowed</h3>
+              <h3 className="text-xl font-semibold">{dictionary.noPitch.allowedTitle}</h3>
             </div>
             <ul className="space-y-3">
-              {["Storytelling", "Honest lessons", "Sharing mistakes", "Real experiences"].map((item, i) => (
+              {dictionary.noPitch.allowedItems.map((item, i) => (
                 <li key={i} className="flex items-center gap-3 text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
                   {item}

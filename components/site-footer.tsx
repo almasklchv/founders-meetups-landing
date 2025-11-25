@@ -1,5 +1,8 @@
+"use client"
+
 import Link from "next/link"
 import { Instagram, Linkedin } from "lucide-react"
+import { useDictionary, useLocale } from "@/components/providers/locale-provider"
 
 function DiscordIcon({ className }: { className?: string }) {
   return (
@@ -10,26 +13,29 @@ function DiscordIcon({ className }: { className?: string }) {
 }
 
 export function SiteFooter() {
+  const dictionary = useDictionary()
+  const locale = useLocale()
+
   return (
     <footer className="border-t py-12 md:py-16">
       <div className="container mx-auto px-4">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link href={`/${locale}`} className="flex items-center gap-2 mb-4">
               <img src="/logo.png" alt="FM Logo" className="h-8 w-8" />
               <img src="/logo-text.png" alt="Founders Meetups" className="h-6 w-auto" />
             </Link>
             <p className="max-w-xs text-sm text-muted-foreground">
-              A global, non-profit community where founders share honest lessons through open meetups.
+              {dictionary.footer.description}
             </p>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Community</h3>
+            <h3 className="font-semibold mb-4">{dictionary.footer.communityTitle}</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <Link href="/#mission" className="hover:text-foreground">
-                  About
+                <Link href={`/${locale}#mission`} className="hover:text-foreground">
+                  {dictionary.footer.links.about}
                 </Link>
               </li>
               <li>
@@ -39,24 +45,24 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="hover:text-foreground"
                 >
-                  Apply to Organize
+                  {dictionary.footer.links.apply}
                 </Link>
               </li>
               <li>
-                <Link href="/#events" className="hover:text-foreground">
-                  Events
+                <Link href={`/${locale}#events`} className="hover:text-foreground">
+                  {dictionary.footer.links.events}
                 </Link>
               </li>
               <li>
-                <Link href="/join" className="hover:text-foreground">
-                  Join Community
+                <Link href={`/${locale}/join`} className="hover:text-foreground">
+                  {dictionary.footer.links.join}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Connect</h3>
+            <h3 className="font-semibold mb-4">{dictionary.footer.connectTitle}</h3>
             <div className="flex gap-4">
               <Link
                 href="https://discord.gg/jp5YFFdtzg"
@@ -90,7 +96,9 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Founders Meetups. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} Founders Meetups. {dictionary.footer.rights}
+          </p>
         </div>
       </div>
     </footer>

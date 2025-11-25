@@ -1,9 +1,12 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { MapPin } from 'lucide-react'
+import { motion } from "framer-motion"
+import { MapPin } from "lucide-react"
+import { useDictionary } from "@/components/providers/locale-provider"
 
 export function FounderSection() {
+  const dictionary = useDictionary()
+
   return (
     <section className="border-t border-border bg-background py-16">
       <div className="container">
@@ -24,11 +27,11 @@ export function FounderSection() {
           
           <div className="space-y-1">
             <p className="text-lg font-medium text-foreground">
-              Founded in Almaty by Almas Qylysh
+              {dictionary.founder.title}
             </p>
             <div className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground md:justify-start">
               <MapPin className="h-3.5 w-3.5" />
-              <span>Almaty, Kazakhstan</span>
+              <span>{dictionary.founder.location}</span>
             </div>
           </div>
         </motion.div>

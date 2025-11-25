@@ -1,33 +1,40 @@
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
-import { HeroSection } from "@/components/landing/hero-section"
-import { MissionSection } from "@/components/landing/mission-section"
-import { FounderSection } from "@/components/landing/founder-section"
-import { CoreValuesSection } from "@/components/landing/core-values-section"
-import { HowItWorksSection } from "@/components/landing/how-it-works-section"
-import { OrganizerSection } from "@/components/landing/organizer-section"
-import { NoPitchPolicySection } from "@/components/landing/no-pitch-policy-section"
-import { GlobalExpansionSection } from "@/components/landing/global-expansion-section"
-import { UpcomingEventsSection } from "@/components/landing/upcoming-events-section"
-import { CommunityPrinciplesSection } from "@/components/landing/community-principles-section"
+import { cookies, headers } from "next/headers"
+import { redirect } from "next/navigation"
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n"
 
-export default function Home() {
-  return (
-    <div className="min-h-screen bg-background font-sans antialiased">
-      <SiteHeader />
-      <main>
-        <HeroSection />
-        <MissionSection />
-        <CoreValuesSection />
-        <HowItWorksSection />
-        <OrganizerSection />
-        <NoPitchPolicySection />
-        <GlobalExpansionSection />
-        <FounderSection />
-        <UpcomingEventsSection />
-        <CommunityPrinciplesSection />
-      </main>
-      <SiteFooter />
-    </div>
-  )
+function detectFromHeader(acceptLanguage: string | null): Locale {
+  if (!acceptLanguage) {
+    return DEFAULT_LOCALE
+  }
+
+  const candidates = acceptLanguage
+    .split(",")
+    .map((entry) => entry.split(";")[0]?.trim())
+    .filter(Boolean) as string[]
+
+  for (const entry of candidates) {
+    if (isLocale(entry)) {
+      return entry
+    }
+
+    const base = entry.split("-")[0]
+    if (isLocale(base)) {
+      return base
+    }
+  }
+
+  return DEFAULT_LOCALE
 }
+
+export default async function IndexPage() {
+  const cookieStore = await cookies()
+  const cookieLocale = cookieStore.get("fm_locale")?.value
+
+  if (isLocale(cookieLocale)) {
+    redirect(`/${cookieLocale}`)
+  }
+
+  const locale = detectFromHeader(headers().get("accept-language"))
+  redirect(`/${locale}`)
+}
+
