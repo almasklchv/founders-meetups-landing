@@ -127,10 +127,14 @@ export function JoinCommunityLinks() {
             Want to host meetups in your area? Apply to become a local organizer and help founders connect through
             honest conversations.
           </p>
-          <Button size="lg" className="h-12 rounded-full px-8 text-base">
-            Apply to Organize
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <Link
+            href="https://form.typeform.com/to/qLnabE8C"
+          >
+            <Button size="lg" className="h-12 rounded-full px-8 text-base">
+              Apply to Organize
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </motion.div>
       </div>
     </section>
